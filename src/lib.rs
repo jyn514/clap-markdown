@@ -231,15 +231,17 @@ fn build_command_markdown(
         command_path.join(" "),
     )?;
 
+    if let Some(help) =
+        command.get_before_long_help().or(command.get_before_help())
+    {
+        writeln!(buffer, "{help}\n")?;
+    }
+
     if let Some(long_about) = command.get_long_about() {
         writeln!(buffer, "{}\n", long_about)?;
     } else if let Some(about) = command.get_about() {
         writeln!(buffer, "{}\n", about)?;
     }
-
-    // TODO(feature): Support printing custom before and after help texts.
-    assert!(command.get_before_help().is_none());
-    assert!(command.get_after_help().is_none());
 
     writeln!(
         buffer,
@@ -315,6 +317,12 @@ fn build_command_markdown(
         }
 
         write!(buffer, "\n")?;
+    }
+
+    if let Some(help) =
+        command.get_after_long_help().or(command.get_after_help())
+    {
+        writeln!(buffer, "{help}\n")?;
     }
 
     //----------------------------------

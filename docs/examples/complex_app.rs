@@ -27,6 +27,7 @@ pub struct Cli {
 #[derive(Subcommand)]
 enum Commands {
     /// does testing things
+    #[command(before_help = "this is a subcommand")]
     Test {
         /// lists test values
         #[arg(short, long)]

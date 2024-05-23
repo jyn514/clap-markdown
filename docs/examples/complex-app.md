@@ -39,6 +39,8 @@ An example command-line tool
 
 ## `complex-app test`
 
+this is a subcommand
+
 does testing things
 
 **Usage:** `complex-app test [OPTIONS]`
